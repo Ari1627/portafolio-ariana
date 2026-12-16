@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/logo-mark.png" type="image/png">
+<style>
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Portafolio Ariana Capuñay</title>
+<meta name="claude:search" content="Portafolio digital de Ariana Mariela Capunay Gonzales, disenadora grafica empresarial. Navega por secciones independientes: conceptualizacion, moodboard, logo en positivo y negativo, paleta corporativa azul, merchandising, CV en A4 enlaces a LinkedIn, Behance e Instagram con capturas, y el portafolio completo de 22 paginas. Cada seccion se abre sola con un boton de volver, y las imagenes se amplian con zoom y arrastre para ver el detalle.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: navegacion por vistas; solo una seccion visible a la vez, con retorno al inicio */
+:root{
+  --petroleo:#0C3846;
+  --turquesa:#297488;
+  --clasico:#24578A;
+  --navy:#132E4D;
+  --crema:#F7F5F0;
+  --crema-2:#E6E2DA;
+  --tinta:#0A2430;
+  --linea:rgba(247,245,240,.18);
+  --display:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --texto:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--petroleo);
+  color:var(--crema);
+  font-family:var(--texto);
+  font-size:16px;line-height:1.65;margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+
+/* ---------- barra superior ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--tinta)}
+.nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:30;
+  background:rgba(10,36,48,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--linea);
+}
+.nav-in{
+  max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:.85rem;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.nav-marca{display:flex;align-items:center;gap:.7rem;margin-right:auto;background:none;border:0;padding:0;cursor:pointer}
+.nav-marca img{height:40px;width:auto;display:block}
+.nav-marca span{
+  font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--crema-2);font-weight:600;text-align:left;line-height:1.3;
+}
+.nav-marca:focus-visible{outline:2px solid var(--turquesa);outline-offset:4px;border-radius:6px}
+.nav-links{display:flex;gap:.15rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:block;color:var(--crema-2);text-decoration:none;
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+  padding:.4rem .6rem;border-radius:999px;transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--turquesa);color:#fff;outline:none}
+.nav-links a[aria-current="page"]{background:var(--turquesa);color:#fff}
+
+/* ---------- vistas ---------- */
+.vista{display:none}
+.vista.activa{display:block}
+.banda{width:100%}
+.banda--claro{background:var(--crema);color:var(--tinta)}
+.banda--navy{background:var(--navy)}
+.banda--tinta{background:var(--tinta)}
+.wrap{
+  max-width:1120px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(2.5rem,6vw,4.5rem);
+}
+
+/* ---------- volver ---------- */
+.volver-barra{background:var(--tinta);border-bottom:1px solid var(--linea)}
+.volver-barra .wrap{padding-block:.85rem}
+.volver{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:transparent;border:1px solid var(--linea);color:var(--crema);
+  padding:.5rem 1rem;border-radius:999px;cursor:pointer;
+  font-family:var(--texto);font-size:.76rem;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:background .2s,border-color .2s;
+}
+.volver:hover,.volver:focus-visible{background:var(--turquesa);border-color:var(--turquesa);outline:none}
+.volver svg{width:14px;height:14px;fill:currentColor}
+.volver-pie{display:flex;justify-content:center;padding-block:2.5rem}
+
+/* ---------- inicio ---------- */
+.hero{
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  background:
+    radial-gradient(900px 520px at 12% 0%, rgba(41,116,136,.45), transparent 62%),
+    linear-gradient(160deg,var(--petroleo) 0%, var(--navy) 55%, var(--tinta) 100%);
+}
+.hero .wrap{padding-top:calc(env(safe-area-inset-top,0px) + clamp(2rem,6vw,3.5rem));display:grid;gap:2rem;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.hero-texto{display:grid;gap:1.5rem;justify-items:start;min-width:0}
+.hero-foto{width:100%;max-width:430px;height:auto;display:block;justify-self:center;filter:drop-shadow(0 26px 48px rgba(0,0,0,.45))}
+.hero-logo{width:clamp(150px,26vw,250px);height:auto;display:block}
+.hero-sello{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--turquesa);font-weight:600;margin:0}
+.hero h1{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(2.4rem,8.5vw,4.8rem);line-height:.98;margin:0;
+  letter-spacing:-.015em;text-wrap:balance;
+}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--turquesa);display:block;font-size:.55em;margin-top:.15em}
+.hero p{max-width:60ch;color:var(--crema-2);font-size:clamp(1rem,2.4vw,1.12rem);margin:0}
+.hero-datos{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--linea);border-radius:999px;padding:.35rem .85rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--crema-2)}
+
+.menu-titulo{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--turquesa);font-weight:600;margin:0 0 1.5rem}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;list-style:none;margin:0;padding:0}
+.tarjeta{
+  display:block;text-decoration:none;color:inherit;height:100%;
+  background:rgba(247,245,240,.05);border:1px solid var(--linea);
+  border-radius:14px;padding:1.5rem;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.tarjeta:hover,.tarjeta:focus-visible{background:rgba(41,116,136,.22);border-color:var(--turquesa);transform:translateY(-3px);outline:none}
+.tarjeta-num{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--turquesa);font-weight:600}
+.tarjeta h3{font-family:var(--display);font-size:1.45rem;font-weight:700;margin:.4rem 0 .45rem;line-height:1.15}
+.tarjeta p{margin:0;font-size:.9rem;color:var(--crema-2);line-height:1.55}
+.tarjeta-ir{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--crema)}
+.tarjeta-ir svg{width:13px;height:13px;fill:currentColor}
+
+/* ---------- secciones ---------- */
+.sec-num{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;font-weight:600;color:var(--turquesa);margin:0 0 .5rem}
+.banda--claro .sec-num{color:var(--clasico)}
+.sec-titulo{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.08;margin:0 0 1rem;text-wrap:balance;letter-spacing:-.01em}
+.sec-bajada{max-width:66ch;color:var(--crema-2);margin:0 0 2rem}
+.banda--claro .sec-bajada{color:#3A4A52}
+.prosa{max-width:68ch;display:grid;gap:1rem}
+.prosa p{margin:0}
+.prosa strong{color:#fff;font-weight:600}
+.dos-columnas{display:grid;gap:2rem;align-items:start;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.dos-columnas{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
+.dos-columnas .prosa{max-width:none}
+.banda--claro .prosa strong{color:var(--petroleo)}
+.pilares{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}
+.pilar{border-top:3px solid var(--turquesa);padding-top:.9rem}
+.pilar h3{font-family:var(--display);font-size:1.15rem;margin:0 0 .35rem;font-weight:700}
+.pilar p{margin:0;font-size:.92rem;color:var(--crema-2);line-height:1.55}
+.banda--claro .pilar p{color:#3A4A52}
+.banda--claro .pilar{border-top-color:var(--clasico)}
+
+/* ---------- figuras ---------- */
+figure{margin:0}
+.figura{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 18px 44px rgba(10,36,48,.38);border:1px solid rgba(10,36,48,.12)}
+.figura img{display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in}
+.figura figcaption{
+  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+  color:var(--petroleo);background:var(--crema-2);padding:.6rem .9rem;
+  display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center;
+}
+.lupa{display:inline-flex;align-items:center;gap:.35rem;color:var(--clasico);font-weight:700}
+.lupa svg{width:13px;height:13px;fill:currentColor}
+.pila{display:grid;gap:1.5rem;margin-top:2rem}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2rem}
+.cv-marco{max-width:620px;margin-inline:auto}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem;margin-top:2rem}
+.galeria .figura{box-shadow:0 10px 26px rgba(10,36,48,.3)}
+.galeria figcaption{font-size:.68rem;padding:.45rem .7rem}
+.lb-escena{position:relative}
+.lb-flecha{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:42px;height:60px;border-radius:10px;cursor:pointer;
+  background:rgba(10,36,48,.72);border:1px solid var(--linea);color:var(--crema);
+  display:grid;place-items:center;transition:background .2s;
+}
+.lb-flecha:hover,.lb-flecha:focus-visible{background:var(--turquesa);outline:none}
+.lb-flecha svg{width:20px;height:20px;fill:currentColor}
+.lb-flecha--prev{left:max(8px,env(safe-area-inset-left,0px))}
+.lb-flecha--next{right:max(8px,env(safe-area-inset-right,0px))}
+
+/* ---------- paleta ---------- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--linea)}
+.sw-color{height:92px}
+.sw-datos{background:rgba(255,255,255,.05);padding:.8rem .9rem}
+.sw-nombre{font-family:var(--display);font-size:1.02rem;font-weight:700;margin:0 0 .2rem}
+.sw-hex{font-size:.78rem;letter-spacing:.08em;color:var(--crema-2);margin:0;font-variant-numeric:tabular-nums}
+
+/* ---------- redes ---------- */
+.red{display:grid;gap:1.5rem}
+.red + .red{margin-top:3.5rem;padding-top:3.5rem;border-top:1px solid var(--linea)}
+.red-cab{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem}
+.red-icono{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--turquesa)}
+.red-icono svg{width:24px;height:24px;fill:#fff}
+.red-nombre{font-family:var(--display);font-size:clamp(1.4rem,4vw,2rem);font-weight:700;margin:0;line-height:1.1}
+.red-rol{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--turquesa);margin:0}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--turquesa);color:#fff;text-decoration:none;
+  padding:.72rem 1.25rem;border-radius:999px;
+  font-size:.82rem;font-weight:600;letter-spacing:.06em;
+  transition:background .2s,transform .2s;overflow-wrap:anywhere;
+}
+.btn:hover,.btn:focus-visible{background:var(--clasico);transform:translateY(-2px);outline:none}
+.btn svg{width:15px;height:15px;fill:currentColor;flex:none}
+.url{display:block;font-size:.8rem;color:var(--crema-2);overflow-wrap:anywhere;margin-top:.35rem}
+
+/* ---------- pie ---------- */
+.pie{background:var(--tinta);border-top:1px solid var(--linea)}
+.pie .wrap{padding-block:2.5rem;display:grid;gap:1rem;text-align:center;justify-items:center}
+.pie img{width:92px;height:auto}
+.pie-links{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.pie small{color:var(--crema-2);font-size:.78rem}
+
+/* ---------- visor con zoom ---------- */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,36,48,.97);display:flex;flex-direction:column}
+.lb-cab{
+  display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+  padding-top:calc(env(safe-area-inset-top,0px) + .6rem);padding-bottom:.6rem;
+  padding-left:max(12px,env(safe-area-inset-left,0px));
+  padding-right:max(12px,env(safe-area-inset-right,0px));
+  background:var(--tinta);border-bottom:1px solid var(--linea);
+}
+.lb-titulo{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crema-2);margin-right:auto;font-weight:600}
+.lb-btn{
+  background:rgba(247,245,240,.08);border:1px solid var(--linea);color:var(--crema);
+  width:38px;height:38px;border-radius:10px;cursor:pointer;
+  display:grid;place-items:center;font-size:1.05rem;line-height:1;
+  font-family:var(--texto);font-weight:600;transition:background .2s;
+}
+.lb-btn:hover,.lb-btn:focus-visible{background:var(--turquesa);outline:none}
+.lb-btn--texto{width:auto;padding:0 .9rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.lb-btn svg{width:17px;height:17px;fill:currentColor}
+.lb-escena{
+  flex:1;min-height:0;overflow:hidden;position:relative;
+  display:grid;place-items:center;touch-action:none;cursor:grab;
+}
+.lb-escena.arrastrando{cursor:grabbing}
+.lb-escena img{
+  max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+  transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;
+}
+.lb-pie{
+  padding:.55rem 1rem;text-align:center;font-size:.72rem;color:var(--crema-2);
+  background:var(--tinta);border-top:1px solid var(--linea);
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + .55rem);
+}
+.lb-nivel{font-variant-numeric:tabular-nums;color:var(--turquesa);font-weight:700}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-in">
+    <button class="nav-marca" data-ir="inicio" type="button" aria-label="Volver al inicio">
+      <img src="img/logo-mark.png" alt="Logotipo aR">
+      <span>Ariana Capuñay<br>Portafolio digital</span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#concepto">Concepto</a></li>
+      <li><a href="#moodboard">Moodboard</a></li>
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#identidad">Identidad</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#redes">Redes</a></li>
+      <li><a href="#portafolio">Portafolio</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ INICIO ============ -->
+<div class="vista activa" id="v-inicio">
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-texto">
+        <img class="hero-logo" src="img/logo-mark.png" alt="Logotipo aR de Ariana Capuñay">
+        <p class="hero-sello">Portafolio digital · 2026</p>
+        <h1>Ariana Capuñay <em>Diseñadora Gráfica Empresarial</em></h1>
+        <p>Identidad gráfica personal, dirección de arte y fotografía publicitaria de producto. Este portafolio reúne la conceptualización de la marca <strong>aR</strong>, sus aplicaciones y los canales donde difundo mi trabajo.</p>
+        <div class="hero-datos">
+          <span class="chip">Universidad César Vallejo · VIII ciclo</span>
+          <span class="chip">Lima, Perú</span>
+          <span class="chip">Branding · Fotografía · Dirección de arte</span>
+        </div>
+      </div>
+      <img class="hero-foto" src="img/foto-ariana.png" alt="Ariana Capuñay sentada sosteniendo dos laptops">
+    </div>
+  </header>
+  <section class="banda banda--tinta">
+    <div class="wrap">
+      <p class="menu-titulo">Elige una sección</p>
+      <ul class="menu">
+        <li><a class="tarjeta" href="#concepto">
+          <span class="tarjeta-num">01</span>
+          <h3>Conceptualización</h3>
+          <p>El concepto que sostiene la marca personal aR y sus cuatro pilares.</p>
+          <span class="tarjeta-ir">Entrar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></span>
+        </a></li>
+        <li><a class="tarjeta" href="#moodboard">
+          <span class="tarjeta-num">01 · b</span>
+          <h3>Mood Board</h3>
+          <p>Las referencias visuales que fijaron el rumbo de la identidad.</p>
+          <span class="tarjeta-ir">Entrar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></span>
+        </a></li>
+        <li><a class="tarjeta" href="#logo">
+          <span class="tarjeta-num">02</span>
+          <h3>Logo personal</h3>
+          <p>Explicación del monograma, versión positiva y versión negativa.</p>
+          <span class="tarjeta-ir">Entrar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></span>
+        </a></li>
+        <li><a class="tarjeta" href="#identidad">
+          <span class="tarjeta-num">02 · b</span>
+          <h3>Paleta y aplicaciones</h3>
+          <p>Los tres azules corporativos, merchandising y papelería.</p>
+          <span class="tarjeta-ir">Entrar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></span>
+        </a></li>
+        <li><a class="tarjeta" href="#cv">
+          <span class="tarjeta-num">03</span>
+          <h3>CV en A4</h3>
+          <p>Hoja de vida con zoom y desplazamiento para leer cada detalle.</p>
+          <span class="tarjeta-ir">Entrar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></span>
+        </a></li>
+        <li><a class="tarjeta" href="#redes">
+          <span class="tarjeta-num">04 — 06</span>
+          <h3>Recursos digitales</h3>
+          <p>LinkedIn, Behance e Instagram con capturas y enlaces activos.</p>
+          <span class="tarjeta-ir">Entrar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></span>
+        </a></li>
+        <li><a class="tarjeta" href="#portafolio">
+          <span class="tarjeta-num">07</span>
+          <h3>Portafolio completo</h3>
+          <p>Las 22 páginas del portafolio, página por página y con zoom.</p>
+          <span class="tarjeta-ir">Entrar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg></span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 01 CONCEPTO ============ -->
+<div class="vista" id="v-concepto">
+  <div class="volver-barra"><div class="wrap">
+    <button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button>
+  </div></div>
+  <section class="banda">
+    <div class="wrap">
+      <p class="sec-num">01 · Conceptualización</p>
+      <h2 class="sec-titulo">La identidad gráfica personal</h2>
+      <p class="sec-bajada">Explicación del concepto que sostiene la marca personal <strong>aR</strong>.</p>
+      <div class="dos-columnas">
+        <div class="prosa">
+          <p>El desarrollo de la identidad visual de <strong>AR</strong> me permitió comprender la importancia de construir una marca que transmita su personalidad y mantenga coherencia en cada uno de sus elementos. A través del diseño del logotipo, la selección de la paleta de colores, la elaboración del moodboard, la creación de contenido para las redes sociales y el desarrollo del merchandising, pude representar visualmente la esencia de la marca y definir un estilo propio.</p>
+          <p>Este proceso me ayudó a reconocer que cada elemento cumple una función importante en la comunicación de una marca, desde generar una primera impresión hasta fortalecer su reconocimiento y conexión con el público. Asimismo, comprendí que una identidad visual no consiste únicamente en crear diseños atractivos, sino en mantener una línea gráfica consistente que transmita profesionalismo, creatividad y confianza. Finalmente, este proyecto me permitió aplicar mis conocimientos de diseño y entender cómo una idea puede convertirse en una identidad visual sólida, memorable y adaptable a diferentes medios.</p>
+        </div>
+        <figure class="figura">
+          <img src="img/merch-flat.jpg" alt="Aplicaciones de la marca aR en merchandising: tote bag, taza, libreta, botella, tarjetas, lanyard, polo y lapicero">
+          <figcaption><span>Aplicaciones de marca aR</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+        </figure>
+      </div>
+      <div class="pilares">
+        <div class="pilar"><h3>Luz y contraste</h3><p>La alternancia entre tonos profundos y luces limpias ordena cada pieza, igual que en una sesión de producto.</p></div>
+        <div class="pilar"><h3>Precisión</h3><p>Composiciones sobrias, retículas claras y tipografía de alto contraste para proyectar oficio técnico.</p></div>
+        <div class="pilar"><h3>Continuidad</h3><p>Una sola paleta y un solo sistema tipográfico en papelería, merchandising, redes y portafolio.</p></div>
+        <div class="pilar"><h3>Cercanía</h3><p>El tono de comunicación es directo y didáctico: comparto el proceso, no solo el resultado final.</p></div>
+      </div>
+      <div class="volver-pie"><button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 01b MOODBOARD ============ -->
+<div class="vista" id="v-moodboard">
+  <div class="volver-barra"><div class="wrap">
+    <button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button>
+  </div></div>
+  <section class="banda banda--navy">
+    <div class="wrap">
+      <p class="sec-num">01 · b</p>
+      <h2 class="sec-titulo">Mood Board</h2>
+      <p class="sec-bajada">Referencias visuales que fijaron el rumbo de la marca: materiales translúcidos, retratos con luz dirigida, tipografía serif de alto contraste y una gama de azules del abismo al cuarzo.</p>
+      <figure class="figura">
+        <img src="img/moodboard.jpg" alt="Mood board de la identidad gráfica personal con referencias de luz, retrato, tipografía y paleta de azules">
+        <figcaption><span>Mood Board · Identidad gráfica personal aR</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+      </figure>
+      <div class="volver-pie"><button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 02 LOGO ============ -->
+<div class="vista" id="v-logo">
+  <div class="volver-barra"><div class="wrap">
+    <button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button>
+  </div></div>
+  <section class="banda banda--claro">
+    <div class="wrap">
+      <p class="sec-num">02 · Logotipo</p>
+      <h2 class="sec-titulo">Logo personal</h2>
+      <p class="sec-bajada">Explicación, versión en positivo y versión en negativo.</p>
+      <div class="prosa">
+        <p>El logotipo es un <strong>monograma ligado de las iniciales a + R</strong>, construido con una serif de alto contraste. La “a” minúscula y la “R” mayúscula comparten un mismo astil, de modo que las dos letras se leen como una sola pieza: una firma, no un conjunto de iniciales sueltas.</p>
+        <p>El contraste extremo entre trazos gruesos y finos es intencional: reproduce el comportamiento de la luz sobre un producto, con una cara iluminada y otra en sombra. Las contraformas en gota aportan movimiento y evitan que la marca se vuelva rígida.</p>
+        <p>Funciona en <strong>una sola tinta</strong>, lo que permite aplicarla bordada en textil, grabada en metal, impresa en papelería o como avatar de redes sin perder legibilidad.</p>
+      </div>
+      <div class="pila">
+        <figure class="figura">
+          <img src="img/logo.png" alt="Logotipo aR: versión en negativo sobre azul a la izquierda y versión en positivo sobre blanco a la derecha">
+          <figcaption><span>Izquierda: versión en negativo · Derecha: versión en positivo</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+        </figure>
+      </div>
+      <div class="volver-pie"><button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 02b IDENTIDAD ============ -->
+<div class="vista" id="v-identidad">
+  <div class="volver-barra"><div class="wrap">
+    <button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button>
+  </div></div>
+  <section class="banda">
+    <div class="wrap">
+      <p class="sec-num">02 · b</p>
+      <h2 class="sec-titulo">Paleta y aplicaciones</h2>
+      <p class="sec-bajada">Los tres azules corporativos y su bajada a merchandising, papelería y redes sociales.</p>
+      <div class="swatches">
+        <div class="sw"><div class="sw-color" style="background:#0C3846"></div><div class="sw-datos"><p class="sw-nombre">Azul Petróleo Oscuro</p><p class="sw-hex">#0C3846 · RGB 16, 54, 66</p></div></div>
+        <div class="sw"><div class="sw-color" style="background:#297488"></div><div class="sw-datos"><p class="sw-nombre">Azul Turquesa Oscuro</p><p class="sw-hex">#297488 · RGB 29, 110, 130</p></div></div>
+        <div class="sw"><div class="sw-color" style="background:#24578A"></div><div class="sw-datos"><p class="sw-nombre">Azul Clásico</p><p class="sw-hex">#24578A · RGB 38, 87, 135</p></div></div>
+      </div>
+      <div class="pila">
+        <figure class="figura">
+          <img src="img/paleta.jpg" alt="Lámina de paleta de colores corporativos con valores HEX, RGB y CMYK">
+          <figcaption><span>Paleta de colores corporativos</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/merch.jpg" alt="Aplicaciones de marca en merchandising y redes sociales">
+          <figcaption><span>Merchandising y redes sociales</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+        </figure>
+      </div>
+      <div class="volver-pie"><button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 03 CV ============ -->
+<div class="vista" id="v-cv">
+  <div class="volver-barra"><div class="wrap">
+    <button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button>
+  </div></div>
+  <section class="banda banda--claro">
+    <div class="wrap">
+      <p class="sec-num">03 · Documento</p>
+      <h2 class="sec-titulo">CV en formato A4</h2>
+      <p class="sec-bajada">Hoja de vida diseñada bajo el mismo sistema gráfico. Toca la hoja para abrir el visor: ahí puedes acercar con la rueda o con dos dedos, y arrastrar para recorrer cada detalle.</p>
+      <div class="cv-marco">
+        <figure class="figura">
+          <img src="img/cv.jpg" alt="Currículum vitae en formato A4 de Ariana Capuñay, diseñadora gráfica empresarial">
+          <figcaption><span>CV · A4 · Ariana Capuñay</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+      </div>
+      <div class="volver-pie"><button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 04-06 REDES ============ -->
+<div class="vista" id="v-redes">
+  <div class="volver-barra"><div class="wrap">
+    <button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button>
+  </div></div>
+  <section class="banda banda--navy">
+    <div class="wrap">
+      <p class="sec-num">04 — 06 · Difusión</p>
+      <h2 class="sec-titulo">Recursos digitales</h2>
+      <p class="sec-bajada">Los tres canales donde difundo mi trabajo. Cada botón abre el perfil real en una pestaña nueva.</p>
+
+      <article class="red">
+        <div class="red-cab">
+          <div class="red-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.82-2.05 3.75-2.05C21.2 8.65 22 11 22 14.1V21h-4v-6.1c0-1.45-.03-3.3-2-3.3-2 0-2.3 1.57-2.3 3.2V21h-4V9z"/></svg></div>
+          <div><p class="red-rol">04 · Red profesional</p><h3 class="red-nombre">LinkedIn</h3></div>
+        </div>
+        <p class="prosa">Perfil profesional con portada de marca, el portafolio publicado como documento y la disponibilidad laboral activa en Lima.</p>
+        <div>
+          <a class="btn" href="https://lnkd.in/p/dBR_iNDT" target="_blank" rel="noopener noreferrer">Abrir perfil de LinkedIn <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5h5V3H3v18h18v-7h-2v5H5V5z"/></svg></a>
+          <span class="url">lnkd.in/p/dBR_iNDT</span>
+        </div>
+        <div class="duo" style="margin-top:.5rem">
+          <figure class="figura">
+            <img src="img/linkedin-1.jpg" alt="Captura de pantalla del perfil de LinkedIn de Ariana Mariela Capuñay Gonzales">
+            <figcaption><span>Captura 1 · Perfil</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+          </figure>
+          <figure class="figura">
+            <img src="img/linkedin-2.jpg" alt="Captura de pantalla de la actividad de LinkedIn con el portafolio publicado">
+            <figcaption><span>Captura 2 · Actividad</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="red">
+        <div class="red-cab">
+          <div class="red-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 11.3c.9-.45 1.4-1.2 1.4-2.3 0-2.2-1.65-3-3.6-3H1v12h6.1c2.1 0 4-1 4-3.35 0-1.45-.7-2.55-2-3.35zM3.65 8h2.7c.85 0 1.6.25 1.6 1.25 0 .9-.6 1.3-1.45 1.3H3.65V8zm3 8H3.65v-3.1H6.7c1.05 0 1.7.45 1.7 1.55S7.75 16 6.65 16zM23 13.15c0-2.7-1.6-4.95-4.45-4.95-2.8 0-4.65 2.1-4.65 4.85 0 2.85 1.78 4.85 4.65 4.85 2.2 0 3.6-1 4.3-3.1h-2.3c-.25.8-1.05 1.2-1.9 1.2-1.3 0-2.05-.8-2.15-2.1H23v-.75zm-6.5-1.1c.15-1.15.85-1.85 1.95-1.85 1.15 0 1.8.75 1.85 1.85h-3.8zM15 5.5h5.6V7H15V5.5z"/></svg></div>
+          <div><p class="red-rol">05 · Portafolio creativo</p><h3 class="red-nombre">Behance</h3></div>
+        </div>
+        <p class="prosa">Galería del portafolio completo: 22 páginas con fotografía publicitaria de producto, 3D, infografía e identidad visual.</p>
+        <div>
+          <a class="btn" href="https://www.behance.net/gallery/258990973/Portafolio-Ariana" target="_blank" rel="noopener noreferrer">Abrir galería en Behance <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5h5V3H3v18h18v-7h-2v5H5V5z"/></svg></a>
+          <span class="url">behance.net/gallery/258990973/Portafolio-Ariana</span>
+        </div>
+        <div class="pila" style="margin-top:.5rem">
+          <figure class="figura">
+            <img src="img/behance.jpg" alt="Captura de pantalla del perfil de Behance con la portada de marca y el proyecto del portafolio">
+            <figcaption><span>Captura · Perfil y proyecto publicado</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="red">
+        <div class="red-cab">
+          <div class="red-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38C1.35 2.68.93 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.72 2.13-1.38.66-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.72-1.46-1.38-2.13C21.32 1.35 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></div>
+          <div><p class="red-rol">06 · Comunidad</p><h3 class="red-nombre">Instagram</h3></div>
+        </div>
+        <p class="prosa">Feed de marca con tips de diseño, fotografía de producto y presentación personal, construido con la misma paleta corporativa.</p>
+        <div>
+          <a class="btn" href="https://www.instagram.com/ariana.capunay?cnvx=MXR4c2p3M2d2NjZjaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Abrir perfil de Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5h5V3H3v18h18v-7h-2v5H5V5z"/></svg></a>
+          <span class="url">instagram.com/ariana.capunay</span>
+        </div>
+        <div class="pila" style="margin-top:.5rem">
+          <figure class="figura">
+            <img src="img/instagram.jpg" alt="Captura de pantalla del feed de Instagram de ariana.capunay con publicaciones de diseño y fotografía de producto">
+            <figcaption><span>Captura · Feed @ariana.capunay</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Ampliar</span></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <div class="volver-pie"><button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ============ 07 PORTAFOLIO ============ -->
+<div class="vista" id="v-portafolio">
+  <div class="volver-barra"><div class="wrap">
+    <button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button>
+  </div></div>
+  <section class="banda banda--tinta">
+    <div class="wrap">
+      <p class="sec-num">07 · Presentación final</p>
+      <h2 class="sec-titulo">Portafolio digital completo</h2>
+      <p class="sec-bajada">Las 22 páginas del portafolio: fotografía publicitaria de producto, 3D, infografía, identidad visual y piezas editoriales. Toca cualquier página para abrirla en el visor y acercarte al detalle.</p>
+      <div>
+        <a class="btn" href="https://www.behance.net/gallery/258990973/Portafolio-Ariana" target="_blank" rel="noopener noreferrer">Ver también en Behance <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.3 9.29 1.42 1.42L19 6.41V10h2V3h-7zM5 5h5V3H3v18h18v-7h-2v5H5V5z"/></svg></a>
+      </div>
+      <div class="galeria">
+        <figure class="figura">
+          <img src="img/pf/p-01.jpg" alt="Portafolio de Ariana Capuñay, página 1 de 22" loading="lazy">
+          <figcaption><span>Página 1 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-02.jpg" alt="Portafolio de Ariana Capuñay, página 2 de 22" loading="lazy">
+          <figcaption><span>Página 2 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-03.jpg" alt="Portafolio de Ariana Capuñay, página 3 de 22" loading="lazy">
+          <figcaption><span>Página 3 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-04.jpg" alt="Portafolio de Ariana Capuñay, página 4 de 22" loading="lazy">
+          <figcaption><span>Página 4 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-05.jpg" alt="Portafolio de Ariana Capuñay, página 5 de 22" loading="lazy">
+          <figcaption><span>Página 5 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-06.jpg" alt="Portafolio de Ariana Capuñay, página 6 de 22" loading="lazy">
+          <figcaption><span>Página 6 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-07.jpg" alt="Portafolio de Ariana Capuñay, página 7 de 22" loading="lazy">
+          <figcaption><span>Página 7 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-08.jpg" alt="Portafolio de Ariana Capuñay, página 8 de 22" loading="lazy">
+          <figcaption><span>Página 8 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-09.jpg" alt="Portafolio de Ariana Capuñay, página 9 de 22" loading="lazy">
+          <figcaption><span>Página 9 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-10.jpg" alt="Portafolio de Ariana Capuñay, página 10 de 22" loading="lazy">
+          <figcaption><span>Página 10 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-11.jpg" alt="Portafolio de Ariana Capuñay, página 11 de 22" loading="lazy">
+          <figcaption><span>Página 11 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-12.jpg" alt="Portafolio de Ariana Capuñay, página 12 de 22" loading="lazy">
+          <figcaption><span>Página 12 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-13.jpg" alt="Portafolio de Ariana Capuñay, página 13 de 22" loading="lazy">
+          <figcaption><span>Página 13 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-14.jpg" alt="Portafolio de Ariana Capuñay, página 14 de 22" loading="lazy">
+          <figcaption><span>Página 14 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-15.jpg" alt="Portafolio de Ariana Capuñay, página 15 de 22" loading="lazy">
+          <figcaption><span>Página 15 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-16.jpg" alt="Portafolio de Ariana Capuñay, página 16 de 22" loading="lazy">
+          <figcaption><span>Página 16 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-17.jpg" alt="Portafolio de Ariana Capuñay, página 17 de 22" loading="lazy">
+          <figcaption><span>Página 17 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-18.jpg" alt="Portafolio de Ariana Capuñay, página 18 de 22" loading="lazy">
+          <figcaption><span>Página 18 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-19.jpg" alt="Portafolio de Ariana Capuñay, página 19 de 22" loading="lazy">
+          <figcaption><span>Página 19 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-20.jpg" alt="Portafolio de Ariana Capuñay, página 20 de 22" loading="lazy">
+          <figcaption><span>Página 20 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-21.jpg" alt="Portafolio de Ariana Capuñay, página 21 de 22" loading="lazy">
+          <figcaption><span>Página 21 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+        <figure class="figura">
+          <img src="img/pf/p-22.jpg" alt="Portafolio de Ariana Capuñay, página 22 de 22" loading="lazy">
+          <figcaption><span>Página 22 / 22</span><span class="lupa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg> Zoom</span></figcaption>
+        </figure>
+      </div>
+      <div class="volver-pie"><button class="volver" data-ir="inicio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20l1.4-1.4L7.8 13H20v-2H7.8l5.6-5.6L12 4l-8 8z"/></svg> Volver al inicio</button></div>
+    </div>
+  </section>
+</div>
+
+<footer class="pie">
+  <div class="wrap">
+    <img src="img/logo-mark.png" alt="Logotipo aR">
+    <small>Ariana Mariela Capuñay Gonzales · Diseñadora Gráfica Empresarial · Lima, Perú</small>
+    <div class="pie-links">
+      <a class="btn" href="https://lnkd.in/p/dBR_iNDT" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="btn" href="https://www.behance.net/gallery/258990973/Portafolio-Ariana" target="_blank" rel="noopener noreferrer">Behance</a>
+      <a class="btn" href="https://www.instagram.com/ariana.capunay?cnvx=MXR4c2p3M2d2NjZjaA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+    <small>La luz cuenta la historia del producto.</small>
+  </div>
+</footer>
+
+<!-- ============ VISOR CON ZOOM ============ -->
+<div class="lb" id="lb" hidden>
+  <div class="lb-cab">
+    <span class="lb-titulo" id="lbTitulo">Imagen</span>
+    <button class="lb-btn" id="lbMenos" type="button" aria-label="Alejar">&minus;</button>
+    <button class="lb-btn" id="lbMas" type="button" aria-label="Acercar">+</button>
+    <button class="lb-btn lb-btn--texto" id="lbReset" type="button">Ajustar</button>
+    <button class="lb-btn" id="lbCerrar" type="button" aria-label="Cerrar visor">&times;</button>
+  </div>
+  <div class="lb-escena" id="lbEscena">
+    <button class="lb-flecha lb-flecha--prev" id="lbPrev" type="button" aria-label="Imagen anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg></button>
+    <img id="lbImg" alt="" draggable="false">
+    <button class="lb-flecha lb-flecha--next" id="lbNext" type="button" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+  </div>
+  <p class="lb-pie">Zoom <span class="lb-nivel" id="lbNivel">100%</span> · rueda del mouse o dos dedos para acercar · arrastra para mover · doble clic para alternar · flechas para cambiar de página</p>
+</div>
+
+<script>
+(function(){
+  /* ---------- navegacion por vistas ---------- */
+  var VISTAS = ['inicio','concepto','moodboard','logo','identidad','cv','redes','portafolio'];
+
+  function mostrar(nombre){
+    if (VISTAS.indexOf(nombre) === -1) nombre = 'inicio';
+    VISTAS.forEach(function(v){
+      var el = document.getElementById('v-' + v);
+      if (el) el.classList.toggle('activa', v === nombre);
+    });
+    document.querySelectorAll('.nav-links a').forEach(function(a){
+      if (a.getAttribute('href') === '#' + nombre) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+    document.title = 'Portafolio Ariana Capuñay';
+  }
+
+  function desdeHash(){
+    mostrar((location.hash || '#inicio').replace('#',''));
+  }
+  window.addEventListener('hashchange', desdeHash);
+  desdeHash();
+
+  document.querySelectorAll('[data-ir]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var destino = b.getAttribute('data-ir');
+      if (location.hash.replace('#','') === destino) mostrar(destino);
+      else location.hash = destino;
+    });
+  });
+
+  /* ---------- visor con zoom y arrastre ---------- */
+  var lb = document.getElementById('lb');
+  var escena = document.getElementById('lbEscena');
+  var img = document.getElementById('lbImg');
+  var titulo = document.getElementById('lbTitulo');
+  var nivel = document.getElementById('lbNivel');
+  var MIN = 1, MAX = 8;
+  var esc = 1, tx = 0, ty = 0, origen = null;
+  var punteros = new Map(), pinchDist = 0, pinchEsc = 1, arrastrando = false, ultX = 0, ultY = 0;
+
+  function aplicar(){
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + esc + ')';
+    nivel.textContent = Math.round(esc * 100) + '%';
+    escena.style.cursor = esc > 1 ? (arrastrando ? 'grabbing' : 'grab') : 'zoom-in';
+  }
+  function limitar(){
+    var r = escena.getBoundingClientRect();
+    var ancho = img.clientWidth * esc, alto = img.clientHeight * esc;
+    var maxX = Math.max(0, (ancho - r.width) / 2);
+    var maxY = Math.max(0, (alto - r.height) / 2);
+    tx = Math.min(maxX, Math.max(-maxX, tx));
+    ty = Math.min(maxY, Math.max(-maxY, ty));
+  }
+  function zoomEn(nuevo, cx, cy){
+    nuevo = Math.min(MAX, Math.max(MIN, nuevo));
+    var r = escena.getBoundingClientRect();
+    var px = (cx === undefined) ? r.width / 2 : cx - r.left;
+    var py = (cy === undefined) ? r.height / 2 : cy - r.top;
+    var dx = px - r.width / 2 - tx;
+    var dy = py - r.height / 2 - ty;
+    var k = nuevo / esc;
+    tx -= dx * (k - 1);
+    ty -= dy * (k - 1);
+    esc = nuevo;
+    if (esc === MIN) { tx = 0; ty = 0; }
+    limitar(); aplicar();
+  }
+  function reiniciar(){ esc = 1; tx = 0; ty = 0; aplicar(); }
+
+  function cerrar(){
+    lb.hidden = true;
+    img.removeAttribute('src');
+    document.body.style.overflow = '';
+    punteros.clear();
+    if (origen) origen.focus();
+  }
+
+  var grupo = [], indice = 0;
+  var prev = document.getElementById('lbPrev');
+  var next = document.getElementById('lbNext');
+
+  function flechas(){
+    var varias = grupo.length > 1;
+    prev.hidden = !varias;
+    next.hidden = !varias;
+  }
+  function cargar(i){
+    if (!grupo.length) return;
+    indice = (i + grupo.length) % grupo.length;
+    var el = grupo[indice];
+    img.src = el.currentSrc || el.src;
+    img.alt = el.alt;
+    var pie = el.closest('figure');
+    var etiqueta = pie ? pie.querySelector('figcaption span') : null;
+    titulo.textContent = (etiqueta ? etiqueta.textContent : el.alt) || 'Imagen';
+    reiniciar();
+  }
+
+  document.querySelectorAll('.figura img').forEach(function(el){
+    el.setAttribute('tabindex','0');
+    el.setAttribute('role','button');
+    function lanzar(){
+      var vista = el.closest('.vista');
+      grupo = Array.prototype.slice.call((vista || document).querySelectorAll('.figura img'));
+      origen = el;
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      flechas();
+      cargar(grupo.indexOf(el));
+      document.getElementById('lbCerrar').focus();
+    }
+    el.addEventListener('click', lanzar);
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lanzar(); }
+    });
+  });
+
+  prev.addEventListener('click', function(){ cargar(indice - 1); });
+  next.addEventListener('click', function(){ cargar(indice + 1); });
+
+  document.getElementById('lbCerrar').addEventListener('click', cerrar);
+  document.getElementById('lbMas').addEventListener('click', function(){ zoomEn(esc * 1.5); });
+  document.getElementById('lbMenos').addEventListener('click', function(){ zoomEn(esc / 1.5); });
+  document.getElementById('lbReset').addEventListener('click', reiniciar);
+
+  escena.addEventListener('wheel', function(e){
+    e.preventDefault();
+    zoomEn(esc * (e.deltaY < 0 ? 1.18 : 1 / 1.18), e.clientX, e.clientY);
+  }, {passive:false});
+
+  escena.addEventListener('dblclick', function(e){
+    if (esc > 1) reiniciar(); else zoomEn(2.5, e.clientX, e.clientY);
+  });
+
+  escena.addEventListener('pointerdown', function(e){
+    escena.setPointerCapture(e.pointerId);
+    punteros.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (punteros.size === 2){
+      var p = Array.from(punteros.values());
+      pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      pinchEsc = esc;
+      arrastrando = false;
+    } else if (punteros.size === 1 && esc > 1){
+      arrastrando = true; ultX = e.clientX; ultY = e.clientY;
+      escena.classList.add('arrastrando');
+    }
+    aplicar();
+  });
+
+  escena.addEventListener('pointermove', function(e){
+    if (!punteros.has(e.pointerId)) return;
+    punteros.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    if (punteros.size === 2 && pinchDist > 0){
+      var p = Array.from(punteros.values());
+      var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      zoomEn(pinchEsc * (d / pinchDist), (p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2);
+    } else if (arrastrando){
+      tx += e.clientX - ultX;
+      ty += e.clientY - ultY;
+      ultX = e.clientX; ultY = e.clientY;
+      limitar(); aplicar();
+    }
+  });
+
+  function soltar(e){
+    punteros.delete(e.pointerId);
+    if (punteros.size < 2) pinchDist = 0;
+    if (punteros.size === 0){
+      arrastrando = false;
+      escena.classList.remove('arrastrando');
+      aplicar();
+    }
+  }
+  escena.addEventListener('pointerup', soltar);
+  escena.addEventListener('pointercancel', soltar);
+
+  escena.addEventListener('click', function(e){
+    if (e.target === escena && esc === 1) cerrar();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape') cerrar();
+    if (e.key === '+' || e.key === '=') zoomEn(esc * 1.5);
+    if (e.key === '-') zoomEn(esc / 1.5);
+    if (e.key === '0') reiniciar();
+    if (e.key === 'ArrowLeft' && esc === 1 && grupo.length > 1) cargar(indice - 1);
+    if (e.key === 'ArrowRight' && esc === 1 && grupo.length > 1) cargar(indice + 1);
+  });
+})();
+</script>
+
+</body>
+</html>
